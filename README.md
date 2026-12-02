@@ -4,7 +4,8 @@ A support ticket triage demo. The user writes a support ticket, and a local deci
 model answers three questions about it. The page shows one card for each question,
 with the answer and the probabilities.
 
-This app is a rehearsal demo for the Verdict Kit SDK in this workspace. It is a
+This app is a rehearsal demo for the [Verdict Kit
+SDK](https://github.com/theoklitosBam7/tb-verdict-kit) in this workspace. It is a
 standalone Angular 22 app with server-side rendering and a small Express API.
 
 ## How it works
@@ -71,6 +72,19 @@ use another model. The server reads `process.env` directly and does not load a
 `.env` file. Restart the script after you change a variable. The engine reads the
 settings once, on the first request.
 
+### Hosted model
+
+`demo2-hosted.sh` runs the same app on port 4301 against Jev on OpenCode Go:
+
+```bash
+./demo2-hosted.sh
+```
+
+The script sets the `opencode-go` provider and the `jev-1.14` model. It then loads
+`OPENCODE_GO_API_KEY` from `~/.config/verdict/opencode-go.env`, so the key does not
+appear on screen. That file must define the key. Keep the file outside version
+control and readable only by you.
+
 ## Build and serve
 
 ```bash
@@ -106,6 +120,8 @@ script with its default watch behavior.
 
 ## Dependency on the SDK
 
-`package.json` installs `tb-verdict-kit` from `file:../tb-verdict-kit-0.1.0.tgz`, not
-from the source tree in this workspace. After a change in the workspace, pack a new
-archive and run `pnpm install` in this directory.
+`package.json` installs
+[`tb-verdict-kit`](https://github.com/theoklitosBam7/tb-verdict-kit) from
+`file:../tb-verdict-kit-0.1.0.tgz`, not from the source tree in this workspace.
+After a change in the workspace, pack a new archive and run `pnpm install` in this
+directory.
