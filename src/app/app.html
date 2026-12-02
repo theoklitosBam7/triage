@@ -1,0 +1,65 @@
+<main>
+  <h1>Support ticket triage</h1>
+  <p class="subtitle">A small local model decides. The Angular server calls it through the Verdict Kit SDK.</p>
+
+  <div class="samples">
+    @for (sample of samples; track sample) {
+      <button type="button" class="sample" (click)="ticket.set(sample)">{{ sample }}</button>
+    }
+  </div>
+
+  <textarea
+    rows="4"
+    placeholder="Write a support ticket…"
+    [value]="ticket()"
+    (input)="ticket.set($any($event.target).value)"
+  ></textarea>
+
+  <button type="button" class="primary" [disabled]="loading() || !ticket().trim()" (click)="triage()">
+    {{ loading() ? "Deciding…" : "Triage" }}
+  </button>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (result(); as result) {
+    <section class="cards">
+      <article>
+        <h2>Team <small>choice</small></h2>
+        <p class="answer">{{ result.answers.team.choice }}</p>
+        @for (entry of entries(result.answers.team.probabilities); track entry[0]) {
+          <div class="bar">
+            <span>{{ entry[0] }}</span>
+            <div class="track"><div class="fill" [style.width]="percent(entry[1])"></div></div>
+            <span class="value">{{ percent(entry[1]) }}</span>
+          </div>
+        }
+      </article>
+
+      <article>
+        <h2>Urgency <small>score 0–3</small></h2>
+        <p class="answer">{{ urgencyLabel(result) }} ({{ result.answers.urgency.score.toFixed(1) }})</p>
+        @for (entry of entries(result.answers.urgency.probabilities); track entry[0]) {
+          <div class="bar">
+            <span>{{ result.answers.urgency.legend[entry[0]].split(":")[0] }}</span>
+            <div class="track"><div class="fill" [style.width]="percent(entry[1])"></div></div>
+            <span class="value">{{ percent(entry[1]) }}</span>
+          </div>
+        }
+      </article>
+
+      <article>
+        <h2>Upset customer <small>yes/no</small></h2>
+        <p class="answer">{{ result.answers.upset.noul >= 0.5 ? "yes" : "no" }}</p>
+        <div class="bar">
+          <span>yes</span>
+          <div class="track"><div class="fill" [style.width]="percent(result.answers.upset.noul)"></div></div>
+          <span class="value">{{ percent(result.answers.upset.noul) }}</span>
+        </div>
+      </article>
+    </section>
+
+    <p class="meta">{{ result.provider }} · {{ result.model }} · {{ (result.durationMs / 1000).toFixed(1) }} s</p>
+  }
+</main>
