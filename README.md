@@ -1,59 +1,111 @@
 # Triage
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A support ticket triage demo. The user writes a support ticket, and a local decision
+model answers three questions about it. The page shows one card for each question,
+with the answer and the probabilities.
 
-## Development server
+This app is a rehearsal demo for the Verdict Kit SDK in this workspace. It is a
+standalone Angular 22 app with server-side rendering and a small Express API.
 
-To start a local development server, run:
+## How it works
 
-```bash
-ng serve
+1. The form sends `{ "ticket": "..." }` to `POST /api/triage`.
+2. `src/server.ts` rejects empty text with 400 and calls `triageTicket`.
+3. `src/triage.ts` creates the SDK engine once with `createDecisionEngine()`, then
+   calls `decide` with the ticket text as `state`.
+4. The model answers three questions:
+   - `team` is a choice between bug, billing, account, and feature.
+   - `urgency` is a score from 0 to 3: Low, Medium, High, Critical.
+   - `upset` is a yes or no question that returns a probability.
+5. The server returns `provider`, `model`, `answers`, and `durationMs`. The page
+   renders the three cards.
+
+The response has this shape:
+
+```json
+{
+  "provider": "ollama",
+  "model": "d3:4b",
+  "answers": {
+    "team": { "type": "choice", "choice": "bug", "probabilities": { "bug": 0.94 } },
+    "urgency": { "type": "score", "score": 2.2, "legend": { "0": "Low: ..." } },
+    "upset": { "type": "noul", "noul": 0.87 }
+  },
+  "durationMs": 1300
+}
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The example is shortened. The SDK checks the answer shape and the probability sums,
+so a malformed model reply becomes an error. The server reports a failed decision as
+502 with the SDK error code, for example `transport` when the Ollama server does
+not answer.
 
-## Code scaffolding
+## Requirements
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js 22.22.3 or later on the 22 line, 24.15.0 or later on the 24 line, or 26 or
+  later. Angular 22 sets this range.
+- pnpm 12.23.0. The `packageManager` field in `package.json` pins it.
+- An Ollama server with a decision model installed.
 
-```bash
-ng generate component component-name
-```
+## Run the demo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+`demo2.sh` sets the environment and starts the dev server on port 4300:
 
 ```bash
-ng build
+./demo2.sh
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open <http://localhost:4300>.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+The script sets these variables:
 
 ```bash
-ng test
+DECISION_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_DECISION_MODEL=d3:4b
+OLLAMA_ALLOWED_MODELS=d3:4b
 ```
 
-## Running end-to-end tests
+The default model must also appear in `OLLAMA_ALLOWED_MODELS`. Change both lines to
+use another model. The server reads `process.env` directly and does not load a
+`.env` file. Restart the script after you change a variable. The engine reads the
+settings once, on the first request.
 
-For end-to-end (e2e) testing, run:
+## Build and serve
 
 ```bash
-ng e2e
+pnpm build
+node dist/triage/server/server.mjs
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The server listens on `PORT` when it is set, and on 4000 otherwise. The build allows
+the hosts `localhost` and `127.0.0.1`. Add your own host to `security.allowedHosts`
+in `angular.json` before you deploy. The build prerenders `/`, so the first response
+is static HTML. The page then hydrates in the browser. The decision model runs only
+after a click, never during the prerender.
 
-## Additional Resources
+## Test
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+pnpm exec ng test --watch=false
+```
+
+This runs the Vitest suite once. `pnpm test` runs the same suite through the package
+script with its default watch behavior.
+
+## Project layout
+
+| Path                           | Purpose                                                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `src/app/app.ts`               | The component. It posts the ticket and holds the signals.                                      |
+| `src/app/app.html`             | The page template with the form and the three result cards.                                    |
+| `src/triage.ts`                | Server only. Defines the questions and calls the SDK engine.                                   |
+| `src/server.ts`                | The Express server, the `/api/triage` route, and SSR.                                          |
+| `src/app/app.routes.server.ts` | Prerenders every route at build time.                                                          |
+| `angular.json`                 | The build. It lists `tb-verdict-kit` as an external dependency so the SDK stays on the server. |
+
+## Dependency on the SDK
+
+`package.json` installs `tb-verdict-kit` from `file:../tb-verdict-kit-0.1.0.tgz`, not
+from the source tree in this workspace. After a change in the workspace, pack a new
+archive and run `pnpm install` in this directory.
