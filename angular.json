@@ -37,7 +37,7 @@
               "entry": "src/server.ts"
             },
             "externalDependencies": [
-              "tb-verdict-kit"
+              "@theoklitosbam7/verdict-kit"
             ]
           },
           "configurations": {

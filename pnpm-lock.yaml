@@ -209,15 +209,15 @@ importers:
       '@angular/ssr':
         specifier: ^22.3.0
         version: 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-server@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))
+      '@theoklitosbam7/verdict-kit':
+        specifier: 0.1.0
+        version: 0.1.0
       express:
         specifier: ^5.1.0
         version: 5.3.0(supports-color@8.1.1)
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
-      tb-verdict-kit:
-        specifier: file:../tb-verdict-kit-0.1.0.tgz
-        version: file:../tb-verdict-kit-0.1.0.tgz
       tslib:
         specifier: ^2.3.0
         version: 2.9.1
@@ -1463,6 +1463,11 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
+  '@theoklitosbam7/verdict-kit@0.1.0':
+    resolution: {integrity: sha512-gQ8iGpdXEbtWiM3vlhYcIQ/xEcCM9CpmSAEF0chy3X1v7f4A9BLjjJrSMVmro9ZM1W2LoLu8nqJQc/jBpiyPvg==}
+    engines: {node: '>=24'}
+    hasBin: true
+
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
 
@@ -2590,12 +2595,6 @@ packages:
   sync-message-port@1.2.0:
     resolution: {integrity: sha512-gAQ9qrUN/UCypHtGFbbe7Rc/f9bzO88IwrG8TDo/aMKAApKyD6E3W4Cm0EfhfBb6Z6SKt59tTCTfD+n1xmAvMg==}
     engines: {node: '>=16.0.0'}
-
-  tb-verdict-kit@file:../tb-verdict-kit-0.1.0.tgz:
-    resolution: {integrity: sha512-QlQpZ6vgx4DeHHrC1RH7uaNnwpEHnlzgtufVspTgbGu9DONiqy228zFCDhFmJGtKv/R9RsbCjNOIk3krZU5zRg==, tarball: file:../tb-verdict-kit-0.1.0.tgz}
-    version: 0.1.0
-    engines: {node: '>=24'}
-    hasBin: true
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -3753,6 +3752,11 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
+  '@theoklitosbam7/verdict-kit@0.1.0':
+    dependencies:
+      '@modelcontextprotocol/server': 2.4.0
+      zod: 4.6.7
+
   '@tybys/wasm-util@0.10.5':
     dependencies:
       tslib: 2.9.1
@@ -4900,11 +4904,6 @@ snapshots:
       sync-message-port: 1.2.0
 
   sync-message-port@1.2.0: {}
-
-  tb-verdict-kit@file:../tb-verdict-kit-0.1.0.tgz:
-    dependencies:
-      '@modelcontextprotocol/server': 2.4.0
-      zod: 4.6.7
 
   tinybench@6.2.5: {}
 

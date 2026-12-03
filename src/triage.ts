@@ -1,5 +1,5 @@
 // Server only: the browser never loads this file.
-import { createDecisionEngine } from "tb-verdict-kit";
+import { createDecisionEngine } from "@theoklitosbam7/verdict-kit";
 
 // Created on the first request. It reads DECISION_PROVIDER, OLLAMA_* and the other
 // settings from process.env.

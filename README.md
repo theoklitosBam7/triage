@@ -5,8 +5,9 @@ model answers three questions about it. The page shows one card for each questio
 with the answer and the probabilities.
 
 This app is a rehearsal demo for the [Verdict Kit
-SDK](https://github.com/theoklitosBam7/tb-verdict-kit) in this workspace. It is a
-standalone Angular 22 app with server-side rendering and a small Express API.
+SDK](https://github.com/theoklitosBam7/tb-verdict-kit), which is published on npm as
+[`@theoklitosbam7/verdict-kit`](https://www.npmjs.com/package/@theoklitosbam7/verdict-kit).
+It is a standalone Angular 22 app with server-side rendering and a small Express API.
 
 ## How it works
 
@@ -43,8 +44,8 @@ not answer.
 
 ## Requirements
 
-- Node.js 22.22.3 or later on the 22 line, 24.15.0 or later on the 24 line, or 26 or
-  later. Angular 22 sets this range.
+- Node.js 24.15.0 or later on the 24 line, or 26 or later. Angular 22 also accepts
+  22.22.3 or later on the 22 line, but the SDK needs Node.js 24 or later.
 - pnpm 12.23.0. The `packageManager` field in `package.json` pins it.
 - An Ollama server with a decision model installed.
 
@@ -116,12 +117,22 @@ script with its default watch behavior.
 | `src/triage.ts`                | Server only. Defines the questions and calls the SDK engine.                                   |
 | `src/server.ts`                | The Express server, the `/api/triage` route, and SSR.                                          |
 | `src/app/app.routes.server.ts` | Prerenders every route at build time.                                                          |
-| `angular.json`                 | The build. It lists `tb-verdict-kit` as an external dependency so the SDK stays on the server. |
+| `angular.json`                 | The build. It lists the SDK as an external dependency so the build does not bundle it.        |
 
 ## Dependency on the SDK
 
 `package.json` installs
-[`tb-verdict-kit`](https://github.com/theoklitosBam7/tb-verdict-kit) from
-`file:../tb-verdict-kit-0.1.0.tgz`, not from the source tree in this workspace.
-After a change in the workspace, pack a new archive and run `pnpm install` in this
-directory.
+[`@theoklitosbam7/verdict-kit`](https://www.npmjs.com/package/@theoklitosbam7/verdict-kit)
+0.1.0 from npm:
+
+```bash
+pnpm add @theoklitosbam7/verdict-kit
+```
+
+`angular.json` lists the package in `externalDependencies`. Without it, the build
+bundles the SDK into the server, and the SDK then cannot find its bundled template
+files.
+
+`pnpm-workspace.yaml` excludes `@theoklitosbam7/verdict-kit@0.1.0` from pnpm's
+minimum release age, because pnpm installed it on its release day. Remove the entry
+once the release is older than that age.
