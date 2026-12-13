@@ -46,7 +46,7 @@ not answer.
 
 - Node.js 24.15.0 or later on the 24 line, or 26 or later. Angular 22 also accepts
   22.22.3 or later on the 22 line, but the SDK needs Node.js 24 or later.
-- pnpm 12.23.0. The `packageManager` field in `package.json` pins it.
+- pnpm 12.29.0. The `packageManager` field in `package.json` pins it.
 - An Ollama server with a decision model installed.
 
 ## Run the demo
@@ -123,7 +123,7 @@ script with its default watch behavior.
 
 `package.json` installs
 [`@theoklitosbam7/verdict-kit`](https://www.npmjs.com/package/@theoklitosbam7/verdict-kit)
-0.1.0 from npm:
+0.2.0 from npm:
 
 ```bash
 pnpm add @theoklitosbam7/verdict-kit
@@ -133,6 +133,5 @@ pnpm add @theoklitosbam7/verdict-kit
 bundles the SDK into the server, and the SDK then cannot find its bundled template
 files.
 
-`pnpm-workspace.yaml` excludes `@theoklitosbam7/verdict-kit@0.1.0` from pnpm's
-minimum release age, because pnpm installed it on its release day. Remove the entry
-once the release is older than that age.
+`pnpm-workspace.yaml` excludes every `@theoklitosbam7/verdict-kit` version from
+pnpm's minimum release age, so the demo can install a new release on its release day.

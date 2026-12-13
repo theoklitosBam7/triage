@@ -8,4 +8,4 @@ allowBuilds:
   msgpackr-extract: false
 
 minimumReleaseAgeExclude:
-  - "@theoklitosbam7/verdict-kit@0.1.0"
+  - "@theoklitosbam7/verdict-kit"
